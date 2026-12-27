@@ -13,6 +13,12 @@ public class WalletTest {
         System.out.println("Ama: " + ama.getBalance());
         System.out.println("Kojo: " + kojo.getBalance());
 
+        System.out.println("Change PIN: " + ama.changePin("1234", "4321"));
+        System.out.println("Deposit 6000: " + ama.deposit(6000));
+        System.out.println("Break daily limit: " + ama.withdraw(5000, "4321"));
+        System.out.println(ama);
+        System.out.println(kojo);
+
         try {
             MoMoWallet bad = new MoMoWallet("Kofi", "12345", "1111");
         } catch (IllegalArgumentException e) {

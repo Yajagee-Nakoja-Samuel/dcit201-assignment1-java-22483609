@@ -61,7 +61,36 @@ public class MoMoWallet {
         return true;
     }
 
+    public boolean changePin(String oldPin, String newPin) {
+        if (!this.pin.equals(oldPin) || !newPin.matches("\\d{4}")) {
+            return false;
+        }
+        this.pin = newPin;
+        return true;
+    }
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
     public double getBalance() {
         return balance;
+    }
+
+    public int getTransactionCount() {
+        return transactionCount;
+    }
+
+    public String getMaskedPhone() {
+        return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
+    }
+
+    @Override
+    public String toString() {
+        return ownerName + " (" + getMaskedPhone() + "): GHS " + String.format("%.2f", balance);
     }
 }
